@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "GENERATION Z ESPORTS AUCTION",
+  "short_name": "GEN Z AUC",
+  "description": "Real-time esports player auction and Super Admin command platform for Generation Z Esports.",
+  "theme_color": "#09090B",
+  "background_color": "#09090B",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "start_url": "/",
+  "scope": "/",
+  "prefer_related_applications": false,
+  "categories": ["sports", "entertainment"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

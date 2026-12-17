@@ -1,0 +1,6 @@
+{
+  "name": "GENERATION Z ESPORTS AUCTION",
+  "description": "Real-time esports player auction platform and Super Admin command dashboard with +50/+100 live bidding, Gmail OTP captain authentication, encrypted team data vaults, points tables, simulation mode, and exportable draft history reports.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

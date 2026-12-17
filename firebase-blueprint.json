@@ -1,0 +1,674 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Registry of verified Admins added by the Primary Super Admin with full tournament and auction control.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "addedByEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "status", "addedBy", "addedByEmail", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "An esports player auction tournament with live auction state, budget cap, roster limits, and countdown timer.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "gameTitle": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "season": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["setup", "live", "paused", "completed"] },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "defaultBudget": { "type": "number" },
+        "rosterLimit": { "type": "number" },
+        "pickTimerSeconds": { "type": "number" },
+        "activePlayerId": { "type": "string", "maxLength": 128 },
+        "activeBidAmount": { "type": "number" },
+        "activeBidderTeamId": { "type": "string", "maxLength": 128 },
+        "activeBidderTeamName": { "type": "string", "maxLength": 100 },
+        "activeBidderCaptainName": { "type": "string", "maxLength": 100 },
+        "timerEndsAt": { "type": "number" },
+        "simulationMode": { "type": "boolean" },
+        "playingLineupCount": { "type": "number" },
+        "subLimitCount": { "type": "number" },
+        "logoUrl": { "type": "string", "maxLength": 120000 },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "musicTracks": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "maxLength": 64 },
+              "title": { "type": "string", "maxLength": 120 },
+              "url": { "type": "string", "maxLength": 500 }
+            },
+            "required": ["id", "title", "url"]
+          }
+        },
+        "musicAutoplay": { "type": "boolean" },
+        "activeMusicTrackId": { "type": "string", "maxLength": 128 },
+        "soldSoundUrl": { "type": "string", "maxLength": 380000 },
+        "soldSoundName": { "type": "string", "maxLength": 120 },
+        "soldSoundPreset": { "type": "string", "enum": ["stadium_fanfare", "gavel_slam", "victory_horn", "low_buzzer", "descending_chime", "none"] },
+        "unsoldSoundUrl": { "type": "string", "maxLength": 380000 },
+        "unsoldSoundName": { "type": "string", "maxLength": 120 },
+        "unsoldSoundPreset": { "type": "string", "enum": ["stadium_fanfare", "gavel_slam", "victory_horn", "low_buzzer", "descending_chime", "none"] },
+        "outcomeSoundVolume": { "type": "number" },
+        "speakOutcomeAnnouncement": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "gameTitle",
+        "season",
+        "status",
+        "visibility",
+        "defaultBudget",
+        "rosterLimit",
+        "pickTimerSeconds",
+        "activePlayerId",
+        "activeBidAmount",
+        "activeBidderTeamId",
+        "activeBidderTeamName",
+        "activeBidderCaptainName",
+        "timerEndsAt",
+        "simulationMode",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Public league standings, budget allocation, and roster metrics for a team under a tournament (PII-free).",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "shortCode": { "type": "string", "minLength": 2, "maxLength": 6, "pattern": "^[A-Z0-9]+$" },
+        "accentColor": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "poolGroup": { "type": "string", "maxLength": 16, "pattern": "^[A-Z0-9]*$" },
+        "logoUrl": { "type": "string", "maxLength": 120000 },
+        "captainName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "captainPhotoUrl": { "type": "string", "maxLength": 120000 },
+        "captainUid": { "type": "string", "maxLength": 128 },
+        "budgetTotal": { "type": "number" },
+        "budgetSpent": { "type": "number" },
+        "budgetRemaining": { "type": "number" },
+        "rosterCount": { "type": "number" },
+        "rosterLimit": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "wins": { "type": "number" },
+        "draws": { "type": "number" },
+        "losses": { "type": "number" },
+        "points": { "type": "number" },
+        "goalsFor": { "type": "number" },
+        "goalsAgainst": { "type": "number" },
+        "netRating": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "name",
+        "shortCode",
+        "accentColor",
+        "captainName",
+        "captainUid",
+        "budgetTotal",
+        "budgetSpent",
+        "budgetRemaining",
+        "rosterCount",
+        "rosterLimit",
+        "matchesPlayed",
+        "wins",
+        "draws",
+        "losses",
+        "points",
+        "netRating",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeamSecret": {
+      "title": "TeamSecret",
+      "description": "Isolated captain Gmail identity, salted PBKDF2 password hash, and AES-256-GCM encrypted team scouting/player vault.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "captainEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 120 },
+        "captainWhatsapp": { "type": "string", "maxLength": 25 },
+        "captainUid": { "type": "string", "maxLength": 128 },
+        "passwordHash": { "type": "string", "minLength": 32, "maxLength": 256 },
+        "passwordSalt": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "passwordIterations": { "type": "number" },
+        "passwordLocked": { "type": "boolean" },
+        "passwordMode": { "type": "string", "enum": ["auto", "manual"] },
+        "passwordUpdatedAt": { "type": "number" },
+        "passwordUpdatedBy": { "type": "string", "maxLength": 120 },
+        "savedPassword": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "encryptedVaultCiphertext": { "type": "string", "maxLength": 40000 },
+        "encryptedVaultIv": { "type": "string", "maxLength": 64 },
+        "otpVerifiedAt": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "teamId",
+        "captainEmail",
+        "captainUid",
+        "passwordHash",
+        "passwordSalt",
+        "passwordIterations",
+        "encryptedVaultCiphertext",
+        "encryptedVaultIv",
+        "otpVerifiedAt",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "An esports athlete listed under a specific tournament with base price, stats, and auction status.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ign": { "type": "string", "maxLength": 60 },
+        "role": { "type": "string", "maxLength": 60 },
+        "tier": { "type": "string", "enum": ["", "Marquee", "Elite", "Pro", "Rising"] },
+        "division": { "type": "number" },
+        "rating": { "type": "number" },
+        "basePrice": { "type": "number" },
+        "soldPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["available", "live", "sold", "unsold"] },
+        "soldToTeamId": { "type": "string", "maxLength": 128 },
+        "soldToTeamName": { "type": "string", "maxLength": 100 },
+        "avatarKey": { "type": "string", "enum": ["one", "two", "crest", "monogram"] },
+        "photoUrl": { "type": "string", "maxLength": 120000 },
+        "statsSummary": { "type": "string", "maxLength": 180 },
+        "matchesPlayed": { "type": "number" },
+        "matchWins": { "type": "number" },
+        "matchDraws": { "type": "number" },
+        "matchLosses": { "type": "number" },
+        "startsCount": { "type": "number" },
+        "subsCount": { "type": "number" },
+        "matchScoreTotal": { "type": "number" },
+        "goals": { "type": "number" },
+        "assists": { "type": "number" },
+        "mvpAwards": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "name",
+        "ign",
+        "role",
+        "tier",
+        "basePrice",
+        "soldPrice",
+        "status",
+        "soldToTeamId",
+        "soldToTeamName",
+        "avatarKey",
+        "statsSummary",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BidEvent": {
+      "title": "BidEvent",
+      "description": "Real-time bid log entry recording every +50 or +100 increment placed on a live player.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teamName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "captainName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "bidderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "increment": { "type": "number" },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "playerId",
+        "playerName",
+        "teamId",
+        "teamName",
+        "captainName",
+        "bidderUid",
+        "increment",
+        "amount",
+        "createdAt"
+      ]
+    },
+    "DraftHistoryRecord": {
+      "title": "DraftHistoryRecord",
+      "description": "Finalized pick record for audit trails and exportable CSV/JSON draft history reports.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pickNumber": { "type": "number" },
+        "playerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "playerIgn": { "type": "string", "maxLength": 60 },
+        "playerRole": { "type": "string", "maxLength": 60 },
+        "basePrice": { "type": "number" },
+        "finalPrice": { "type": "number" },
+        "outcome": { "type": "string", "enum": ["sold", "unsold"] },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "teamName": { "type": "string", "maxLength": 100 },
+        "captainName": { "type": "string", "maxLength": 100 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "pickNumber",
+        "playerId",
+        "playerName",
+        "playerIgn",
+        "playerRole",
+        "basePrice",
+        "finalPrice",
+        "outcome",
+        "teamId",
+        "teamName",
+        "captainName",
+        "recordedBy",
+        "createdAt"
+      ]
+    },
+    "AppDistributionConfig": {
+      "title": "AppDistributionConfig",
+      "description": "Public app distribution metadata holding the Super Admin's published signed Android APK download URL and version.",
+      "type": "object",
+      "properties": {
+        "apkDownloadUrl": { "type": "string", "maxLength": 500 },
+        "apkVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "releaseNotes": { "type": "string", "maxLength": 400 },
+        "packageId": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "sha256Fingerprint": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["apkDownloadUrl", "apkVersion", "releaseNotes", "packageId", "sha256Fingerprint", "updatedBy", "updatedAt"]
+    },
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Isolated player Gmail identity and overall growth telemetry for authenticated player portal login (PII-isolated).",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerEmail": { "type": "string", "maxLength": 120 },
+        "whatsappNumber": { "type": "string", "maxLength": 25 },
+        "playerUid": { "type": "string", "maxLength": 128 },
+        "baseRating": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "wins": { "type": "number" },
+        "mvpAwards": { "type": "number" },
+        "winRate": { "type": "number" },
+        "coachFeedback": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "playerId",
+        "playerEmail",
+        "playerUid",
+        "baseRating",
+        "matchesPlayed",
+        "wins",
+        "mvpAwards",
+        "winRate",
+        "coachFeedback",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TournamentFixture": {
+      "title": "TournamentFixture",
+      "description": "Scheduled or completed match fixture for 2-leg league matchdays and dynamic knockout brackets.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stage": { "type": "string", "enum": ["league", "knockout"] },
+        "poolGroup": { "type": "string", "maxLength": 16, "pattern": "^[A-Z0-9]*$" },
+        "leg": { "type": "number" },
+        "matchday": { "type": "number" },
+        "roundName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "bracketSlot": { "type": "number" },
+        "homeTeamId": { "type": "string", "maxLength": 128 },
+        "homeTeamName": { "type": "string", "maxLength": 100 },
+        "homeTeamCode": { "type": "string", "maxLength": 10 },
+        "awayTeamId": { "type": "string", "maxLength": 128 },
+        "awayTeamName": { "type": "string", "maxLength": 100 },
+        "awayTeamCode": { "type": "string", "maxLength": 10 },
+        "homeScore": { "type": "number" },
+        "awayScore": { "type": "number" },
+        "homeTeamPoints": { "type": "number" },
+        "awayTeamPoints": { "type": "number" },
+        "playerStats": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "object",
+            "properties": {
+              "playerId": { "type": "string", "maxLength": 128 },
+              "teamId": { "type": "string", "maxLength": 128 },
+              "role": { "type": "string", "enum": ["starter", "sub"] },
+              "replacedPlayerId": { "type": "string", "maxLength": 128 },
+              "goals": { "type": "number" },
+              "assists": { "type": "number" },
+              "matchScore": { "type": "number" },
+              "mvp": { "type": "boolean" }
+            },
+            "required": ["playerId", "teamId", "role", "goals", "assists", "mvp"]
+          }
+        },
+        "status": { "type": "string", "enum": ["scheduled", "completed"] },
+        "winnerTeamId": { "type": "string", "maxLength": 128 },
+        "nextFixtureId": { "type": "string", "maxLength": 128 },
+        "nextFixtureSlot": { "type": "string", "enum": ["", "home", "away"] },
+        "notes": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "stage",
+        "leg",
+        "matchday",
+        "roundName",
+        "bracketSlot",
+        "homeTeamId",
+        "homeTeamName",
+        "homeTeamCode",
+        "awayTeamId",
+        "awayTeamName",
+        "awayTeamCode",
+        "homeScore",
+        "awayScore",
+        "status",
+        "winnerTeamId",
+        "nextFixtureId",
+        "nextFixtureSlot",
+        "notes",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time tournament chat message visible to all participants and visitors (PII-free).",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderRole": { "type": "string", "enum": ["super_admin", "admin", "captain", "player", "member", "viewer"] },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "teamTag": { "type": "string", "maxLength": 16 },
+        "accentColor": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "text": { "type": "string", "maxLength": 400 },
+        "messageType": { "type": "string", "enum": ["text", "voice"] },
+        "audioDataUrl": { "type": "string", "maxLength": 380000 },
+        "audioDurationSec": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "senderUid",
+        "senderName",
+        "senderRole",
+        "teamId",
+        "teamTag",
+        "accentColor",
+        "text",
+        "createdAt"
+      ]
+    },
+    "AuctionMusicTrack": {
+      "title": "AuctionMusicTrack",
+      "description": "Unlimited background music link added by Admins for continuous non-stop tournament auction playback.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "orderIndex": { "type": "number" },
+        "durationSec": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "title", "url", "orderIndex", "createdBy", "createdAt"]
+    },
+    "WebMusicConfig": {
+      "title": "WebMusicConfig",
+      "description": "Global site-wide music configuration tracking the currently active Admin-selected track and shared playback timestamp across the entire web app.",
+      "type": "object",
+      "properties": {
+        "activeTrackId": { "type": "string", "maxLength": 64 },
+        "startedAtMs": { "type": "number" },
+        "positionSec": { "type": "number" },
+        "isStopped": { "type": "boolean" },
+        "stationVolume": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activeTrackId", "updatedBy", "updatedAt"]
+    },
+    "WebMusicTrack": {
+      "title": "WebMusicTrack",
+      "description": "Unlimited global background music links that play continuously anytime the web application is open.",
+      "type": "object",
+      "properties": {
+        "scope": { "type": "string", "enum": ["global"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "orderIndex": { "type": "number" },
+        "durationSec": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["scope", "title", "url", "orderIndex", "createdBy", "createdAt"]
+    },
+    "VoiceCallPeer": {
+      "title": "VoiceCallPeer",
+      "description": "Active participant (Admin, Captain, Player, Member, or Visitor) connected to the tournament live voice call.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "peerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "captain", "player", "member", "viewer"] },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "teamName": { "type": "string", "maxLength": 100 },
+        "teamTag": { "type": "string", "maxLength": 16 },
+        "accentColor": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "muted": { "type": "boolean" },
+        "deafened": { "type": "boolean" },
+        "ringRequestedAt": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "lastSeenAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "uid",
+        "sessionId",
+        "targetUid",
+        "displayName",
+        "role",
+        "teamId",
+        "teamName",
+        "teamTag",
+        "accentColor",
+        "muted",
+        "deafened",
+        "ringRequestedAt",
+        "joinedAt",
+        "lastSeenAt"
+      ]
+    },
+    "VoiceCallSignal": {
+      "title": "VoiceCallSignal",
+      "description": "Point-to-point WebRTC SDP offer/answer/ICE signaling packet exchanged strictly between Captains and Admins.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromPeerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toPeerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderTeamId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["offer", "answer", "ice"] },
+        "payload": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "fromUid",
+        "toUid",
+        "senderTeamId",
+        "type",
+        "payload",
+        "createdAt"
+      ]
+    },
+    "RecycleBinItem": {
+      "title": "RecycleBinItem",
+      "description": "Soft-deleted item snapshot retained for 10 days before automatic permanent deletion, accessible exclusively by the Main Super Admin.",
+      "type": "object",
+      "properties": {
+        "entityType": {
+          "type": "string",
+          "enum": ["tournament", "team", "player", "admin", "music_track", "fixture_batch", "chat_message"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "tournamentId": { "type": "string", "maxLength": 128 },
+        "tournamentName": { "type": "string", "maxLength": 120 },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "payload": { "type": "object" },
+        "deletedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deletedByEmail": { "type": "string", "maxLength": 120 },
+        "deletedAt": { "type": "string", "format": "date-time" },
+        "deletedAtMs": { "type": "number" },
+        "expiresAtMs": { "type": "number" }
+      },
+      "required": [
+        "entityType",
+        "title",
+        "subtitle",
+        "tournamentId",
+        "tournamentName",
+        "sourcePath",
+        "sourceId",
+        "payload",
+        "deletedByUid",
+        "deletedByEmail",
+        "deletedAt",
+        "deletedAtMs",
+        "expiresAtMs"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminEmail}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Delegated admin registry managed exclusively by the Primary Super Admin."
+    },
+    "/recycleBin/{binId}": {
+      "schema": { "$ref": "#/entities/RecycleBinItem" },
+      "description": "10-day Recycle Bin storing soft-deleted data accessible solely by the Main Super Admin before automatic permanent purge."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppDistributionConfig" },
+      "description": "Public signed Android APK release metadata and global web music state published by Admin."
+    },
+    "/webMusicTracks/{trackId}": {
+      "schema": { "$ref": "#/entities/WebMusicTrack" },
+      "description": "Unlimited public site-wide music tracks played automatically anytime the web app is open (Admin write only)."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament records and live auction state."
+    },
+    "/tournaments/{tournamentId}/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Public team budgets, roster counts, and points table stats."
+    },
+    "/tournaments/{tournamentId}/teamSecrets/{teamId}": {
+      "schema": { "$ref": "#/entities/TeamSecret" },
+      "description": "Isolated captain Gmail credentials, salted PBKDF2 password hashes, and AES-256-GCM encrypted team player vaults."
+    },
+    "/tournaments/{tournamentId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/Player" },
+      "description": "Players listed under a specific tournament with base prices and auction status."
+    },
+    "/tournaments/{tournamentId}/playerProfiles/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Isolated player Gmail login identity and overall growth metrics accessible only to Admins and the matched player."
+    },
+    "/tournaments/{tournamentId}/bids/{bidId}": {
+      "schema": { "$ref": "#/entities/BidEvent" },
+      "description": "Real-time bid increments (+50 / +100) for players on the auction block."
+    },
+    "/tournaments/{tournamentId}/draftHistory/{pickId}": {
+      "schema": { "$ref": "#/entities/DraftHistoryRecord" },
+      "description": "Completed auction pick ledger for exportable draft history reports."
+    },
+    "/tournaments/{tournamentId}/fixtures/{fixtureId}": {
+      "schema": { "$ref": "#/entities/TournamentFixture" },
+      "description": "Public 2-leg league matchday fixtures and knockout bracket matches managed by Admins."
+    },
+    "/tournaments/{tournamentId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time live chat stream for everyone watching or participating in a tournament."
+    },
+    "/tournaments/{tournamentId}/musicTracks/{trackId}": {
+      "schema": { "$ref": "#/entities/AuctionMusicTrack" },
+      "description": "Unlimited admin-managed non-stop background music links for the tournament auction."
+    },
+    "/tournaments/{tournamentId}/voiceCallPeers/{peerId}": {
+      "schema": { "$ref": "#/entities/VoiceCallPeer" },
+      "description": "Live WebRTC voice call participants (verified Captains and Admins only)."
+    },
+    "/tournaments/{tournamentId}/voiceSignals/{signalId}": {
+      "schema": { "$ref": "#/entities/VoiceCallSignal" },
+      "description": "Ephemeral WebRTC SDP/ICE signaling packets between connected Captains and Admins."
+    }
+  }
+}

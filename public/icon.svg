@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <path id="topArc" d="M 96 244 A 160 160 0 0 1 416 244" />
+    <path id="bottomArc" d="M 102 276 A 158 158 0 0 0 410 276" />
+  </defs>
+  <rect width="512" height="512" rx="64" fill="#09090B" />
+  <circle cx="256" cy="240" r="218" fill="#0A0A0C" stroke="#E11D2E" stroke-width="10" />
+  <circle cx="256" cy="240" r="204" fill="none" stroke="#18181B" stroke-width="4" />
+  <!-- Red side wings -->
+  <polygon points="56,210 132,222 132,258 56,270" fill="#E11D2E" />
+  <polygon points="456,210 380,222 380,258 456,270" fill="#E11D2E" />
+  <!-- Wing E bars left -->
+  <rect x="74" y="226" width="38" height="6" rx="3" fill="#FFFFFF" />
+  <rect x="70" y="237" width="44" height="6" rx="3" fill="#FFFFFF" />
+  <rect x="74" y="248" width="38" height="6" rx="3" fill="#FFFFFF" />
+  <!-- Wing E bars right -->
+  <rect x="400" y="226" width="38" height="6" rx="3" fill="#FFFFFF" />
+  <rect x="398" y="237" width="44" height="6" rx="3" fill="#FFFFFF" />
+  <rect x="400" y="248" width="38" height="6" rx="3" fill="#FFFFFF" />
+  <!-- Inner crimson disc -->
+  <circle cx="256" cy="240" r="126" fill="#0A0A0C" stroke="#E11D2E" stroke-width="7" />
+  <circle cx="256" cy="240" r="112" fill="#E11D2E" />
+  <circle cx="256" cy="240" r="92" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.92" />
+  <!-- Geometric GZ inverted triangle monogram -->
+  <path d="M 156 176 L 356 176 L 256 348 Z" fill="#FFFFFF" />
+  <path d="M 178 190 L 252 190 L 222 246 L 246 246 L 234 266 L 204 266 L 220 236 L 194 236 Z" fill="#E11D2E" />
+  <path d="M 262 190 L 334 190 L 266 298 L 284 298 L 256 330 L 248 312 L 304 214 L 262 214 Z" fill="#E11D2E" />
+  <path d="M 244 264 L 270 264 L 256 290 Z" fill="#0A0A0C" />
+  <!-- Curved typography -->
+  <text fill="#FFFFFF" font-family="Arial Black, Impact, sans-serif" font-size="38" font-weight="900" letter-spacing="4">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">GENERATION Z</textPath>
+  </text>
+  <text fill="#FFFFFF" font-family="Arial Black, Impact, sans-serif" font-size="38" font-weight="900" letter-spacing="6">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">ESPORTS</textPath>
+  </text>
+  <!-- ESTD. 24 footer mark -->
+  <text x="256" y="492" text-anchor="middle" fill="#E11D2E" font-family="Arial Black, sans-serif" font-size="24" font-weight="800" letter-spacing="5">ESTD. 24</text>
+</svg>
